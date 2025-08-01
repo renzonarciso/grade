@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Canvas Grades</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen; margin: 0; padding: 0; background: #f2f2f2; }
+    header { background: #2c3e50; color: white; padding: 16px; text-align: center; font-size: 20px; }
+    .course, .back-button {
+      background: white; margin: 12px; padding: 16px; border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .course-title { font-weight: bold; font-size: 18px; }
+    .course-info { margin-top: 6px; font-size: 14px; color: #555; }
+    .grade { float: right; font-weight: bold; font-size: 16px; color: #2980b9; }
+    .course:hover { cursor: pointer; background: #eef6fb; }
+    .assignments { display: none; }
+    .assignment-item {
+      background: white; margin: 10px 12px; padding: 14px; border-left: 4px solid #2980b9;
+      border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .assignment-title { font-weight: bold; font-size: 16px; }
+    .assignment-grade { margin-top: 4px; font-size: 14px; color: #666; }
+    .back-button { text-align: center; color: #2980b9; font-weight: bold; }
+  </style>
+  <script>
+    function showAssignments(id) {
+      document.getElementById('main').style.display = 'none';
+      document.getElementById(id).style.display = 'block';
+    }
+    function goBack() {
+      document.querySelectorAll('.assignments').forEach(d => d.style.display = 'none');
+      document.getElementById('main').style.display = 'block';
+    }
+  </script>
+</head>
+<body>
+  <header>Grades</header>
+  <div id="main">
+    <div class="course" onclick="showAssignments('cis4203')">
+      <div class="course-title">CIS 4203 – Human-Computer Interaction<span class="grade">84% (B)</span></div>
+      <div class="course-info">RVEC 1255</div>
+    </div>
+    <div class="course" onclick="showAssignments('cop4338')">
+      <div class="course-title">COP 4338 – Systems Programming<span class="grade">71% (C)</span></div>
+      <div class="course-info">U03C 1255</div>
+    </div>
+    <div class="course" onclick="showAssignments('cop4710')">
+      <div class="course-title">COP 4710 – Database Management<span class="grade">92% (A)</span></div>
+      <div class="course-info">UHAC 1255</div>
+    </div>
+  </div>
+  <div id="cis4203" class="assignments">
+    <header>Assignments</header>
+    <div class="back-button" onclick="goBack()">← Back to Grades</div>
+    <div class="assignment-item"><div class="assignment-title">Assignment 1: UX Research</div><div class="assignment-grade">Grade: 85%</div></div>
+    <div class="assignment-item"><div class="assignment-title">Assignment 2: Wireframe Design</div><div class="assignment-grade">Grade: 80%</div></div>
+    <div class="assignment-item"><div class="assignment-title">Midterm Project</div><div class="assignment-grade">Grade: 87%</div></div>
+  </div>
+  <div id="cop4338" class="assignments">
+    <header>Assignments</header>
+    <div class="back-button" onclick="goBack()">← Back to Grades</div>
+    <div class="assignment-item"><div class="assignment-title">Pointers & Memory HW</div><div class="assignment-grade">Grade: 68%</div></div>
+    <div class="assignment-item"><div class="assignment-title">System Calls Project</div><div class="assignment-grade">Grade: 73%</div></div>
+    <div class="assignment-item"><div class="assignment-title">Makefile Lab</div><div class="assignment-grade">Grade: 72%</div></div>
+  </div>
+  <div id="cop4710" class="assignments">
+    <header>Assignments</header>
+    <div class="back-button" onclick="goBack()">← Back to Grades</div>
+    <div class="assignment-item"><div class="assignment-title">SQL Queries Homework</div><div class="assignment-grade">Grade: 95%</div></div>
+    <div class="assignment-item"><div class="assignment-title">ER Diagram Project</div><div class="assignment-grade">Grade: 90%</div></div>
+    <div class="assignment-item"><div class="assignment-title">Midterm Exam</div><div class="assignment-grade">Grade: 91%</div></div>
+  </div>
+</body>
+</html>
